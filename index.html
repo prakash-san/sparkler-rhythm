@@ -189,7 +189,7 @@ body[data-theme="xmas"] h1, body[data-theme="xmas"] h2 { text-shadow: 0 0 26px r
 
 
 <div id="stage">
-  <canvas id="c" aria-label="Sparkler Rhythm play area. Drag left and right to move the basket."></canvas>
+  <canvas id="c" aria-label="Sparkler Rhythm play area. Drag left and right, or use the arrow keys, to move the basket."></canvas>
 
   <div class="hud" id="hud" hidden>
     <div class="stat score"><span class="label">Score</span><span class="num" id="score">0</span><span class="target" id="target" hidden></span></div>
@@ -1620,7 +1620,7 @@ body[data-theme="xmas"] h1, body[data-theme="xmas"] h2 { text-shadow: 0 0 26px r
     for (let i = 0; i < pops.length; i++) {
       const p = pops[i], k = p.age / p.life;
       cx.globalAlpha = 1 - k * k; cx.fillStyle = p.col;
-      cx.font = '700 17px ' + BODY;
+      cx.font = '700 21px ' + BODY;
       const tw = cx.measureText(p.text).width / 2 + 8, px = Math.max(tw, Math.min(W - tw, p.x));
       cx.lineWidth = 4; cx.lineJoin = 'round'; cx.strokeStyle = 'rgba(5,10,24,0.75)';
       cx.strokeText(p.text, px, p.y - k * 22);
@@ -1746,6 +1746,7 @@ body[data-theme="xmas"] h1, body[data-theme="xmas"] h2 { text-shadow: 0 0 26px r
   $('play').addEventListener('click', startGame);
   $('again').addEventListener('click', startGame);
   $('back').addEventListener('click', () => { results.hidden = true; menu.hidden = false; state = 'menu'; });
+  window.addEventListener('keydown', (e) => { const sh = $('share'); if (e.key === 'Escape' && sh && !sh.hidden) $('shareBack').click(); });
   $('mute').addEventListener('click', () => setMuted(!muted));
   $('soundToggle').addEventListener('click', () => setMuted(!muted));
   $('copy').addEventListener('click', openShare);
