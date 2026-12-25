@@ -1747,6 +1747,9 @@ body[data-theme="xmas"] h1, body[data-theme="xmas"] h2 { text-shadow: 0 0 26px r
   $('again').addEventListener('click', startGame);
   $('back').addEventListener('click', () => { results.hidden = true; menu.hidden = false; state = 'menu'; });
   window.addEventListener('keydown', (e) => { const sh = $('share'); if (e.key === 'Escape' && sh && !sh.hidden) $('shareBack').click(); });
+  const releaseKeys = () => { keys.l = keys.r = false; };
+  window.addEventListener('blur', releaseKeys);
+  document.addEventListener('visibilitychange', releaseKeys);
   $('mute').addEventListener('click', () => setMuted(!muted));
   $('soundToggle').addEventListener('click', () => setMuted(!muted));
   $('copy').addEventListener('click', openShare);
